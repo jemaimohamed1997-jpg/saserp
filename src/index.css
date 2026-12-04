@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "Amiri", "Plus Jakarta Sans", serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #120f1d;
+    color: #f5f3ff;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #120f1d;
+    color: #f5f3ff;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  /* Custom Glassy Dark Violet Scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(18, 15, 29, 0.7);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.28);
+    border-radius: 9999px;
+    border: 1px solid rgba(196, 181, 253, 0.14);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(167, 139, 250, 0.45);
+  }
+}
+
+/* Reusable Glassy Dark Violet Surface Primitives */
+.erp-glass-surface {
+  background: linear-gradient(145deg, rgba(34, 29, 56, 0.78), rgba(24, 20, 40, 0.88));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  box-shadow:
+    0 14px 36px -14px rgba(5, 3, 14, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.erp-glass-card {
+  background: linear-gradient(155deg, rgba(38, 33, 62, 0.72), rgba(25, 21, 43, 0.82));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(167, 139, 250, 0.13);
+  box-shadow:
+    0 10px 28px -12px rgba(5, 3, 14, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.erp-glass-rail {
+  background: linear-gradient(180deg, rgba(26, 22, 43, 0.94), rgba(20, 17, 34, 0.97));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.erp-dot-grid {
+  background-image: radial-gradient(rgba(167, 139, 250, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.erp-pill-cta {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 55%, #38bdf8 115%);
+  box-shadow: 0 8px 22px -6px rgba(139, 92, 246, 0.55);
+}
+
+.erp-pill-cta:hover {
+  background: linear-gradient(135deg, #9f7aea 0%, #7c3aed 55%, #38bdf8 115%);
+}
+
+@media print {
+  html,
+  body {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  #printable-area,
+  #printable-voucher {
+    color-scheme: light !important;
+  }
+}
